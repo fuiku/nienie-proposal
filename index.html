@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バーチャルキャラクターとのデジタルインタラクション · 企画書</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:"Hiragino Sans","Yu Gothic","Meiryo","Segoe UI",sans-serif;
+    background:#16172b; color:#e8e9f5; line-height:1.85;
+  }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px 80px; }
+
+  /* ---------- 表紙 ---------- */
+  .hero {
+    text-align:center; padding:100px 24px 80px;
+    background:radial-gradient(ellipse at 50% 30%, #2f3260 0%, #16172b 75%);
+  }
+  .hero h1 { font-size:38px; margin:0 0 14px; letter-spacing:1px; }
+  .hero h1 span { color:#ffc861; }
+  .hero p.sub { font-size:19px; color:#a9adde; }
+
+  h2 {
+    font-size:26px; margin:70px 0 24px; padding-left:14px;
+    border-left:5px solid #ffc861;
+  }
+  h2 small { font-size:14px; color:#8f93c9; font-weight:normal; margin-left:10px; }
+  p.lead { color:#c8cbe8; margin-bottom:14px; }
+
+  /* ---------- カード ---------- */
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:640px){ .cards { grid-template-columns:1fr; } }
+  .card {
+    background:#1f2140; border:1px solid #34376a; border-radius:16px; padding:26px;
+  }
+  .card h3 { font-size:19px; margin:0 0 8px; color:#ffc861; }
+  .card p { font-size:15px; color:#c8cbe8; }
+
+  /* ---------- 概念図 ---------- */
+  .flow {
+    display:flex; align-items:stretch; gap:0; flex-wrap:wrap; justify-content:center;
+    background:#1f2140; border:1px solid #34376a; border-radius:16px; padding:28px 16px;
+  }
+  .flow .node { text-align:center; padding:10px 14px; min-width:130px; }
+  .flow .node .ic { font-size:34px; }
+  .flow .node b { display:block; margin-top:6px; font-size:15px; }
+  .flow .node small { color:#8f93c9; font-size:12.5px; }
+  .flow .arr { align-self:center; color:#5561ff; font-size:26px; padding:0 4px; }
+
+  /* ---------- テーブル ---------- */
+  table { width:100%; border-collapse:collapse; background:#1f2140; border-radius:14px; overflow:hidden; }
+  th, td { padding:12px 16px; text-align:left; font-size:15px; }
+  th { background:#2a2d55; color:#ffc861; font-weight:600; }
+  tr:not(:last-child) td { border-bottom:1px solid #2c2f5c; }
+
+  /* ---------- 手順 ---------- */
+  .steps { counter-reset:step; }
+  .step {
+    display:flex; gap:18px; padding:20px 0; border-bottom:1px dashed #34376a;
+  }
+  .step:last-child { border-bottom:none; }
+  .step .num {
+    counter-increment:step; flex:none;
+    width:44px; height:44px; border-radius:50%;
+    background:#5561ff; color:#fff; font-size:20px; font-weight:bold;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step .num::before { content:counter(step); }
+  .step h4 { font-size:17px; margin-bottom:4px; }
+  .step p { font-size:14.5px; color:#b6b9dd; }
+
+  .foot { text-align:center; color:#6a6e9e; font-size:13px; margin-top:70px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>バーチャルキャラクターとの<span>デジタルインタラクション</span></h1>
+  <p class="sub">触れて、インタラクションできる推し</p>
+</div>
+
+<div class="wrap">
+
+  <h2>企画の背景</h2>
+  <p class="lead">
+    好きなキャラクターは画面の中にしか存在せず、見ることはできても触れることはできない。
+    フィギュアやぬいぐるみは触れられるが、どれだけ触っても反応は返ってこない。
+    <b>触覚は、人とバーチャルキャラクターの間に欠けているインタラクションのチャネルである。</b>
+    本企画では、柔らかいぬいぐるみ(スクイーズ)にセンサーを組み込み、バーチャルキャラクターの「身体」にする。
+    握る、振るといった動作に対して画面の中のキャラクターがリアルタイムに反応し、
+    推し(好きなキャラクター)との触覚を伴うデジタルインタラクションを実現する。
+  </p>
+  <div class="cards">
+    <div class="card">
+      <h3>現状の課題</h3>
+      <p>バーチャルキャラクターとのインタラクションは視覚と聴覚(視聴・音声・コメント)にとどまっている。
+      実体グッズは触覚を提供するが一方通行であり、触れてもキャラクターからの反応はない。</p>
+    </div>
+    <div class="card">
+      <h3>本企画が実現するインタラクション</h3>
+      <p>ぬいぐるみを握ると、キャラクターも同時につぶれる。力を強めると表情が変化し、
+      振るとめまいの反応を見せる、など。</p>
+    </div>
+  </div>
+
+  <h2>仕組み <small>概念図</small></h2>
+  <div class="flow">
+    <div class="node"><div class="ic">🤏</div><b>握る / 振る / 傾ける</b><small>現実のぬいぐるみ</small></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">📡</div><b>センサーが感知</b><small>薄膜圧力センサー<br>+ TDK 6軸IMU</small></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🧠</div><b>M5StickC Plus2</b><small>毎秒50回サンプリング<br>USB / WiFi 送信</small></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ic">🖥️</div><b>TouchDesigner</b><small>キャラクターをリアルタイム描画<br>変形・表情・効果音</small></div>
+  </div>
+  <p class="lead" style="margin-top:16px">
+    握る力は<b>連続値</b>として取得される。軽く握れば少しへこみ、強く握れば大きくつぶれ、
+    画面上の変形の深さは手の力とフレーム単位で対応する。
+    振動や姿勢の変化は <b>TDK MPU6886 6軸IMU</b> が感知する。
+  </p>
+
+  <h2>主要部品</h2>
+  <table>
+    <tr><th>部品</th><th>用途</th></tr>
+    <tr><td>FSR406 薄膜圧力センサー</td><td>握る力の感知(連続的なアナログ出力)</td></tr>
+    <tr><td>M5StickC Plus2(ESP32 + TDK MPU6886 6軸IMU)</td><td>データの取得と送信。IMUで振動・姿勢を感知</td></tr>
+    <tr><td>スクイーズ本体(低反発)</td><td>センサーを組み込む本体</td></tr>
+  </table>
+
+  <h2>ソフトウェア</h2>
+  <table>
+    <tr><th>ソフトウェア</th><th>用途</th></tr>
+    <tr><td>Arduino IDE + M5Unified</td><td>ファームウェア開発:センサーのサンプリングとシリアル / 無線送信</td></tr>
+    <tr><td>TouchDesigner</td><td>センサーデータの受信(Serial DAT / OSC)、キャラクターのリアルタイム描画と効果音</td></tr>
+  </table>
+
+  <h2>制作手順</h2>
+  <div class="steps">
+    <div class="step"><div class="num"></div><div>
+      <h4>センサー回路の構築</h4>
+      <p>圧力センサーを M5StickC に接続する。握る力が連続的に変化する数値として取得できるようになる。</p>
+    </div></div>
+    <div class="step"><div class="num"></div><div>
+      <h4>ファームウェア開発</h4>
+      <p>M5StickC のプログラムを作成する。圧力と振動の数値を読み取り続け、PCへ送信する。</p>
+    </div></div>
+    <div class="step"><div class="num"></div><div>
+      <h4>TouchDesigner でのキャラクター制作</h4>
+      <p>TouchDesigner で数値を受信し、キャラクターの動きに接続する。圧力の数値が大きいほどキャラクターは深くつぶれ、振動を検知するとめまいの表情になる。</p>
+    </div></div>
+  </div>
+
+  <div class="foot">バーチャルキャラクターとのデジタルインタラクション · 企画書</div>
+</div>
+
+</body>
+</html>
