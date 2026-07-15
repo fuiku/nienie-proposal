@@ -3,80 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>バーチャルキャラクターとのデジタルインタラクション · 企画書</title>
+<title>キャラクター・推しとのデジタルインタラクション · 企画書</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
     font-family:"Hiragino Sans","Yu Gothic","Meiryo","Segoe UI",sans-serif;
-    background:#16172b; color:#e8e9f5; line-height:1.85;
+    background:#fdfbf7; color:#33333d; line-height:1.85;
   }
   .wrap { max-width:880px; margin:0 auto; padding:0 24px 80px; }
 
   /* ---------- 表紙 ---------- */
   .hero {
     text-align:center; padding:100px 24px 80px;
-    background:radial-gradient(ellipse at 50% 30%, #2f3260 0%, #16172b 75%);
+    background:linear-gradient(180deg, #fff3dd 0%, #fdfbf7 100%);
   }
-  .hero h1 { font-size:38px; margin:0 0 14px; letter-spacing:1px; }
-  .hero h1 span { color:#ffc861; }
-  .hero p.sub { font-size:19px; color:#a9adde; }
+  .hero h1 { font-size:38px; margin:0 0 14px; letter-spacing:1px; color:#2b2b33; }
+  .hero h1 span { color:#f08c1f; }
+  .hero p.sub { font-size:19px; color:#8a8a99; }
 
   h2 {
     font-size:26px; margin:70px 0 24px; padding-left:14px;
-    border-left:5px solid #ffc861;
+    border-left:5px solid #f08c1f; color:#2b2b33;
   }
-  h2 small { font-size:14px; color:#8f93c9; font-weight:normal; margin-left:10px; }
-  p.lead { color:#c8cbe8; margin-bottom:14px; }
+  h2 small { font-size:14px; color:#9a9aa8; font-weight:normal; margin-left:10px; }
+  p.lead { color:#4a4a55; margin-bottom:14px; }
 
   /* ---------- カード ---------- */
   .cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   @media (max-width:640px){ .cards { grid-template-columns:1fr; } }
   .card {
-    background:#1f2140; border:1px solid #34376a; border-radius:16px; padding:26px;
+    background:#fff; border:1px solid #ece7dd; border-radius:16px; padding:26px;
+    box-shadow:0 2px 10px rgba(60,50,20,.05);
   }
-  .card h3 { font-size:19px; margin:0 0 8px; color:#ffc861; }
-  .card p { font-size:15px; color:#c8cbe8; }
+  .card h3 { font-size:19px; margin:0 0 8px; color:#e07b0e; }
+  .card p { font-size:15px; color:#4a4a55; }
 
   /* ---------- 概念図 ---------- */
   .flow {
     display:flex; align-items:stretch; gap:0; flex-wrap:wrap; justify-content:center;
-    background:#1f2140; border:1px solid #34376a; border-radius:16px; padding:28px 16px;
+    background:#fff; border:1px solid #ece7dd; border-radius:16px; padding:28px 16px;
+    box-shadow:0 2px 10px rgba(60,50,20,.05);
   }
   .flow .node { text-align:center; padding:10px 14px; min-width:130px; }
   .flow .node .ic { font-size:34px; }
-  .flow .node b { display:block; margin-top:6px; font-size:15px; }
-  .flow .node small { color:#8f93c9; font-size:12.5px; }
-  .flow .arr { align-self:center; color:#5561ff; font-size:26px; padding:0 4px; }
+  .flow .node b { display:block; margin-top:6px; font-size:15px; color:#2b2b33; }
+  .flow .node small { color:#9a9aa8; font-size:12.5px; }
+  .flow .arr { align-self:center; color:#f08c1f; font-size:26px; padding:0 4px; }
 
   /* ---------- テーブル ---------- */
-  table { width:100%; border-collapse:collapse; background:#1f2140; border-radius:14px; overflow:hidden; }
+  table {
+    width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden;
+    box-shadow:0 2px 10px rgba(60,50,20,.05);
+  }
   th, td { padding:12px 16px; text-align:left; font-size:15px; }
-  th { background:#2a2d55; color:#ffc861; font-weight:600; }
-  tr:not(:last-child) td { border-bottom:1px solid #2c2f5c; }
+  th { background:#fff0d6; color:#b06508; font-weight:600; }
+  tr:not(:last-child) td { border-bottom:1px solid #f0ece3; }
 
   /* ---------- 手順 ---------- */
   .steps { counter-reset:step; }
   .step {
-    display:flex; gap:18px; padding:20px 0; border-bottom:1px dashed #34376a;
+    display:flex; gap:18px; padding:20px 0; border-bottom:1px dashed #e3ddd0;
   }
   .step:last-child { border-bottom:none; }
   .step .num {
     counter-increment:step; flex:none;
     width:44px; height:44px; border-radius:50%;
-    background:#5561ff; color:#fff; font-size:20px; font-weight:bold;
+    background:#f08c1f; color:#fff; font-size:20px; font-weight:bold;
     display:flex; align-items:center; justify-content:center;
   }
   .step .num::before { content:counter(step); }
-  .step h4 { font-size:17px; margin-bottom:4px; }
-  .step p { font-size:14.5px; color:#b6b9dd; }
+  .step h4 { font-size:17px; margin-bottom:4px; color:#2b2b33; }
+  .step p { font-size:14.5px; color:#5a5a66; }
 
-  .foot { text-align:center; color:#6a6e9e; font-size:13px; margin-top:70px; }
+  .foot { text-align:center; color:#b3b3bd; font-size:13px; margin-top:70px; }
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <h1>バーチャルキャラクターとの<span>デジタルインタラクション</span></h1>
+  <h1>キャラクター・推しとの<span>デジタルインタラクション</span></h1>
   <p class="sub">触れて、インタラクションできる推し</p>
 </div>
 
@@ -86,15 +91,15 @@
   <p class="lead">
     好きなキャラクターは画面の中にしか存在せず、見ることはできても触れることはできない。
     フィギュアやぬいぐるみは触れられるが、どれだけ触っても反応は返ってこない。
-    <b>触覚は、人とバーチャルキャラクターの間に欠けているインタラクションのチャネルである。</b>
-    本企画では、柔らかいぬいぐるみ(スクイーズ)にセンサーを組み込み、バーチャルキャラクターの「身体」にする。
+    <b>触覚は、人とキャラクターの間に欠けているインタラクションのチャネルである。</b>
+    本企画では、柔らかいぬいぐるみ(スクイーズ)にセンサーを組み込み、キャラクターの「身体」にする。
     握る、振るといった動作に対して画面の中のキャラクターがリアルタイムに反応し、
     推し(好きなキャラクター)との触覚を伴うデジタルインタラクションを実現する。
   </p>
   <div class="cards">
     <div class="card">
       <h3>現状の課題</h3>
-      <p>バーチャルキャラクターとのインタラクションは視覚と聴覚(視聴・音声・コメント)にとどまっている。
+      <p>キャラクターとのインタラクションは視覚と聴覚(視聴・音声・コメント)にとどまっている。
       実体グッズは触覚を提供するが一方通行であり、触れてもキャラクターからの反応はない。</p>
     </div>
     <div class="card">
@@ -151,7 +156,7 @@
     </div></div>
   </div>
 
-  <div class="foot">バーチャルキャラクターとのデジタルインタラクション · 企画書</div>
+  <div class="foot">キャラクター・推しとのデジタルインタラクション · 企画書</div>
 </div>
 
 </body>
